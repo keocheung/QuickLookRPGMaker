@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>Convert RPG Maker Image to PNG</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIconFile</key>
+    <string>icon</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>NSExtension</key>
+    <dict>
+        <key>NSExtensionAttributes</key>
+        <dict>
+            <key>NSExtensionActivationRule</key>
+            <string>SUBQUERY(extensionItems, $extensionItem, SUBQUERY($extensionItem.attachments, $attachment, ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "org.rpgmaker.rpgmvp" OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "org.rpgmaker.png-encrypted").@count == $extensionItem.attachments.@count AND $extensionItem.attachments.@count &gt; 0).@count == 1</string>
+            <key>NSExtensionServiceRoleType</key>
+            <string>NSExtensionServiceRoleTypeEditor</string>
+            <key>NSExtensionServiceAllowsFinderPreviewItem</key>
+            <true/>
+            <key>NSExtensionServiceFinderPreviewLabel</key>
+            <string>Convert to PNG</string>
+            <key>NSExtensionServiceFinderPreviewIconName</key>
+            <string>NSActionTemplate</string>
+            <key>NSExtensionServiceAllowsTouchBarItem</key>
+            <true/>
+            <key>NSExtensionServiceTouchBarLabel</key>
+            <string>Convert to PNG</string>
+            <key>NSExtensionServiceTouchBarIconName</key>
+            <string>NSActionTemplate</string>
+        </dict>
+        <key>NSExtensionPrincipalClass</key>
+        <string>$(PRODUCT_MODULE_NAME).ActionRequestHandler</string>
+        <key>NSExtensionPointIdentifier</key>
+        <string>com.apple.services</string>
+    </dict>
+</dict>
+</plist>

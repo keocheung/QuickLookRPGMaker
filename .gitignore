@@ -1,0 +1,11 @@
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+.DS_Store
+
+# Local conversion test files.
+*.png
+*.rpgmvp
+*.png_
