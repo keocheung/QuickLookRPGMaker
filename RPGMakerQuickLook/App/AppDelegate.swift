@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusLabel: NSTextField?
     private var didReceiveFiles = false
     private var pendingStatusMessage: String?
+    private var shouldQuitAfterConversion = false
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSAppleEventManager.shared().setEventHandler(
@@ -53,9 +54,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc
     private func handleOpenDocuments(event: NSAppleEventDescriptor, replyEvent: NSAppleEventDescriptor) {
         didReceiveFiles = true
+        shouldQuitAfterConversion = true
 
         guard let descriptorList = event.paramDescriptor(forKeyword: keyDirectObject) else {
             updateStatus("No files were provided.")
+            quitAfterConversionIfNeeded()
             return
         }
 
@@ -75,6 +78,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         convertFiles(at: urls)
     }
 
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        true
+    }
+
     private func convertFiles(at urls: [URL]) {
         let supportedURLs = urls.filter { url in
             let ext = url.pathExtension.lowercased()
@@ -83,6 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         guard !supportedURLs.isEmpty else {
             updateStatus("No .rpgmvp or .png_ files were provided.")
+            quitAfterConversionIfNeeded()
             return
         }
 
@@ -117,6 +125,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         updateStatus(message)
+        quitAfterConversionIfNeeded()
     }
 
     private func availableOutputURL(for sourceURL: URL) -> URL {
@@ -145,6 +154,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.async { [weak self] in
             self?.statusLabel?.stringValue = message
             self?.window?.orderFrontRegardless()
+        }
+    }
+
+    private func quitAfterConversionIfNeeded() {
+        guard shouldQuitAfterConversion else {
+            return
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            NSApplication.shared.terminate(nil)
         }
     }
 }
