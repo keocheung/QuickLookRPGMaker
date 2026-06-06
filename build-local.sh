@@ -9,4 +9,4 @@ xcodebuild \
   -configuration Release \
   -derivedDataPath build
 
-printf '\nBuilt app:\n%s\n' "$(pwd)/build/Build/Products/Release/RPGMakerQuickLook.app"
+printf '\nBuilt app:\n%s\n' "$(pwd)/build/Build/Products/Release/QuickLookRPGMaker.app"

@@ -39,7 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "RPG Maker Quick Look"
+        window.title = "QuickLookRPGMaker"
         window.contentView = hostingView
         window.center()
         window.makeKeyAndOrderFront(nil)
@@ -50,33 +50,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    func application(_ application: NSApplication, open urls: [URL]) {
-        log("open urls: \(urls.map(\.path).joined(separator: ", "))")
-        didReceiveFiles = true
-        convertFiles(at: urls)
-    }
-
-    func application(_ sender: NSApplication, openFile filename: String) -> Bool {
-        log("openFile: \(filename)")
-        didReceiveFiles = true
-        convertFiles(at: [URL(fileURLWithPath: filename)])
-        return true
-    }
-
-    func application(_ sender: NSApplication, openFiles filenames: [String]) {
-        log("openFiles: \(filenames.joined(separator: ", "))")
-        didReceiveFiles = true
-        convertFiles(at: filenames.map { URL(fileURLWithPath: $0) })
-        sender.reply(toOpenOrPrint: .success)
-    }
-
     @objc
     private func handleOpenDocuments(event: NSAppleEventDescriptor, replyEvent: NSAppleEventDescriptor) {
-        log("AppleEvent open documents received")
         didReceiveFiles = true
 
         guard let descriptorList = event.paramDescriptor(forKeyword: keyDirectObject) else {
-            log("AppleEvent has no direct object")
             updateStatus("No files were provided.")
             return
         }
@@ -94,19 +72,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
-        log("AppleEvent urls: \(urls.map(\.path).joined(separator: ", "))")
         convertFiles(at: urls)
     }
 
     private func convertFiles(at urls: [URL]) {
-        log("convertFiles input: \(urls.map(\.path).joined(separator: ", "))")
         let supportedURLs = urls.filter { url in
             let ext = url.pathExtension.lowercased()
             return ext == "rpgmvp" || ext == "png_"
         }
 
         guard !supportedURLs.isEmpty else {
-            log("no supported urls")
             updateStatus("No .rpgmvp or .png_ files were provided.")
             return
         }
@@ -126,10 +101,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 let outputURL = availableOutputURL(for: sourceURL)
                 let pngData = try RPGMakerPNGRestorer.restorePNGData(from: sourceURL)
                 try pngData.write(to: outputURL, options: [.atomic])
-                log("converted \(sourceURL.path) -> \(outputURL.path)")
                 convertedCount += 1
             } catch {
-                log("failed \(sourceURL.path): \(error)")
                 failures.append("\(sourceURL.lastPathComponent): \(error.localizedDescription)")
             }
         }
@@ -172,21 +145,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.async { [weak self] in
             self?.statusLabel?.stringValue = message
             self?.window?.orderFrontRegardless()
-        }
-    }
-
-    private func log(_ message: String) {
-        let line = "\(Date()) \(message)\n"
-        let logURL = URL(fileURLWithPath: "/tmp/RPGMakerQuickLook.log")
-        if let data = line.data(using: .utf8) {
-            if FileManager.default.fileExists(atPath: logURL.path),
-               let handle = try? FileHandle(forWritingTo: logURL) {
-                try? handle.seekToEnd()
-                try? handle.write(contentsOf: data)
-                try? handle.close()
-            } else {
-                try? data.write(to: logURL, options: [.atomic])
-            }
         }
     }
 }

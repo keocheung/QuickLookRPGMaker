@@ -81,7 +81,7 @@
         010000000000000000000A13 /* ActionExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ActionExtension.entitlements; sourceTree = "<group>"; };
         010000000000000000000501 /* QuickLookThumbnailing.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuickLookThumbnailing.framework; path = System/Library/Frameworks/QuickLookThumbnailing.framework; sourceTree = SDKROOT; };
         010000000000000000000502 /* Quartz.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Quartz.framework; path = System/Library/Frameworks/Quartz.framework; sourceTree = SDKROOT; };
-        010000000000000000000901 /* RPGMakerQuickLook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RPGMakerQuickLook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        010000000000000000000901 /* QuickLookRPGMaker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuickLookRPGMaker.app; sourceTree = BUILT_PRODUCTS_DIR; };
         010000000000000000000902 /* RPGMakerThumbnailExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RPGMakerThumbnailExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
         010000000000000000000903 /* RPGMakerPreviewExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RPGMakerPreviewExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
         010000000000000000000904 /* RPGMakerActionExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RPGMakerActionExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -196,7 +196,7 @@
         010000000000000000000A06 /* Products */ = {
             isa = PBXGroup;
             children = (
-                010000000000000000000901 /* RPGMakerQuickLook.app */,
+                010000000000000000000901 /* QuickLookRPGMaker.app */,
                 010000000000000000000902 /* RPGMakerThumbnailExtension.appex */,
                 010000000000000000000903 /* RPGMakerPreviewExtension.appex */,
                 010000000000000000000904 /* RPGMakerActionExtension.appex */,
@@ -224,7 +224,7 @@
             );
             name = RPGMakerQuickLook;
             productName = RPGMakerQuickLook;
-            productReference = 010000000000000000000901 /* RPGMakerQuickLook.app */;
+            productReference = 010000000000000000000901 /* QuickLookRPGMaker.app */;
             productType = "com.apple.product-type.application";
         };
         010000000000000000000802 /* RPGMakerThumbnailExtension */ = {
@@ -508,7 +508,7 @@
                 );
                 MARKETING_VERSION = 1.0;
                 PRODUCT_BUNDLE_IDENTIFIER = local.rpgmaker.quicklook;
-                PRODUCT_NAME = RPGMakerQuickLook;
+                PRODUCT_NAME = QuickLookRPGMaker;
                 SWIFT_VERSION = 6.0;
             };
             name = Debug;
@@ -529,7 +529,7 @@
                 );
                 MARKETING_VERSION = 1.0;
                 PRODUCT_BUNDLE_IDENTIFIER = local.rpgmaker.quicklook;
-                PRODUCT_NAME = RPGMakerQuickLook;
+                PRODUCT_NAME = QuickLookRPGMaker;
                 SWIFT_VERSION = 6.0;
             };
             name = Release;
